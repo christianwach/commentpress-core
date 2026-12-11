@@ -236,8 +236,8 @@ class CommentPress_Multisite_BuddyPress_Groupblog_Names {
 		// Add our new BuddyPress Groupblog defaults.
 		$settings[ $this->key_scheme ]   = 'groupblog';
 		$settings[ $this->key_enabled ]  = 0;
-		$settings[ $this->key_singular ] = $this->legacy_singular_get();
-		$settings[ $this->key_plural ]   = $this->legacy_plural_get();
+		$settings[ $this->key_singular ] = '';
+		$settings[ $this->key_plural ]   = '';
 		$settings[ $this->key_slug ]     = $this->legacy_slug_get();
 
 		// --<
