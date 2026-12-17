@@ -472,8 +472,16 @@ class CommentPress_Core_Comments_Tagging {
 	 */
 	public function taxonomy_tag_count_refresh() {
 
-		// Find all the Term IDs.
-		$terms = get_terms( $this->tax_name, [ 'hide_empty' => false ] );
+		// Build args to get all Terms.
+		$args = [
+			'taxonomy'   => $this->tax_name,
+			'hide_empty' => false,
+		];
+
+		// Query Terms.
+		$terms = get_terms( $args );
+
+		// Build array of Term Taxonomy IDs.
 		$tids  = [];
 		foreach ( $terms as $term ) {
 			$tids[] = $term->term_taxonomy_id;
@@ -700,7 +708,7 @@ class CommentPress_Core_Comments_Tagging {
 		// Sanitise Terms array.
 		array_walk(
 			$comment_tags,
-			function( &$item ) {
+			function ( &$item ) {
 				$item = sanitize_text_field( $item );
 			}
 		);
@@ -866,7 +874,7 @@ class CommentPress_Core_Comments_Tagging {
 		if ( ! empty( $comment_tags ) ) {
 			array_walk(
 				$comment_tags,
-				function( &$item ) {
+				function ( &$item ) {
 					$item = sanitize_text_field( $item );
 				}
 			);
@@ -1095,18 +1103,16 @@ class CommentPress_Core_Comments_Tagging {
 	 */
 	public function front_end_markup_get( $content = '' ) {
 
-		// Only our Taxonomy.
-		$taxonomies = [ $this->tax_name ];
-
 		// Config.
 		$args = [
-			'orderby' => 'count',
-			'order'   => 'DESC',
-			'number'  => 5,
+			'taxonomy' => $this->tax_name,
+			'orderby'  => 'count',
+			'order'    => 'DESC',
+			'number'   => 5,
 		];
 
 		// Get top 5 most used tags.
-		$tags = get_terms( $taxonomies, $args );
+		$tags = get_terms( $args );
 
 		// Construct default options for Select2.
 		$most_used_tags_array = [];

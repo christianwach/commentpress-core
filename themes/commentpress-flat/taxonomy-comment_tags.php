@@ -29,7 +29,7 @@ get_header();
 					<h3 class="post_title">
 						<?php
 
-						echo sprintf(
+						printf(
 							/* translators: %s: The name of the tag. */
 							esc_html__( 'Comments Tagged &#8216;%s&#8217;', 'commentpress-core' ),
 							single_cat_title( '', false )

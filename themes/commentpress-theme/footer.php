@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 							<p>
 								<?php
 
-								echo sprintf(
+								printf(
 									/* translators: 1: Hame page link, 2: The current year. */
 									esc_html__( 'Website content &copy; %1$s %2$s. All rights reserved.', 'commentpress-core' ),
 									'<a href="' . esc_url( home_url() ) . '">' . esc_html( get_bloginfo( 'name' ) ) . '</a>',

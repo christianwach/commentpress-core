@@ -68,7 +68,7 @@ get_header();
 								$rss_link = '<a href="' . esc_url( get_post_comments_feed_link() ) . '">' . esc_html( $rss_text ) . '</a>';
 
 								// Show text.
-								echo sprintf(
+								printf(
 									/* translators: %s: The RSS feed link. */
 									esc_html__( 'You can follow any comments on this entry through the %s feed.', 'commentpress-core' ),
 									$rss_link // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -88,7 +88,7 @@ get_header();
 									$trackback_link = '<a href="' . esc_url( get_trackback_url() ) . '"rel="trackback">' . esc_html( $trackback_text ) . '</a>';
 
 									// Write out.
-									echo sprintf(
+									printf(
 										/* translators: %s: The trackback link. */
 										esc_html__( 'You can leave a comment, or %s from your own site.', 'commentpress-core' ),
 										$trackback_link // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -108,7 +108,7 @@ get_header();
 									$trackback_link = '<a href="' . esc_url( get_trackback_url() ) . '"rel="trackback">' . esc_html( $trackback_text ) . '</a>';
 
 									// Write out.
-									echo sprintf(
+									printf(
 										/* translators: %s: The trackback link. */
 										esc_html__( 'Comments are currently closed, but you can %s from your own site.', 'commentpress-core' ),
 										$trackback_link // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

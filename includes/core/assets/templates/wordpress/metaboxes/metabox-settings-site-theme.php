@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- <?php echo esc_html( $this->metabox_path ); ?>metabox-settings-site-theme.php -->
 <p>
 	<?php
-	echo sprintf(
+	printf(
 		/* translators: %s: The trail to the background screen. */
 		esc_html__( 'You can set a custom background color in %s.', 'commentpress-core' ),
 		'<em>' . esc_html__( 'Appearance &#8594; Background', 'commentpress-core' ) . '</em>'
@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 	?>
 	<br>
 	<?php
-	echo sprintf(
+	printf(
 		/* translators: %s: The trail to the header screen. */
 		esc_html__( 'You can also set a custom header image and header text color in %s.', 'commentpress-core' ),
 		'<em>' . esc_html__( 'Appearance &#8594; Header', 'commentpress-core' ) . '</em>'

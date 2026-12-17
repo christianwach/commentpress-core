@@ -50,7 +50,7 @@ get_header();
 							<p class="postmetadata" style="clear: left;">
 								<?php
 
-								echo sprintf(
+								printf(
 									/* translators: 1: The post date, 2: The post time, 3: The list of categories. */
 									esc_html__( 'This image was posted on %1$s at %2$s and is filed under %3$s.', 'commentpress-core' ),
 									esc_html( get_the_date( get_option( 'date_format' ) ) ),
@@ -70,7 +70,7 @@ get_header();
 								// Construct RSS link.
 								$rss_link = '<a href="' . esc_url( get_post_comments_feed_link() ) . '">' . esc_html( $rss_text ) . '</a>';
 
-								echo sprintf(
+								printf(
 									/* translators: %s: The RSS feed link. */
 									esc_html__( 'You can follow any comments on this image through the %s feed.', 'commentpress-core' ),
 									$rss_link // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -87,7 +87,7 @@ get_header();
 									$trackback_link = '<a href="' . esc_url( get_trackback_url() ) . '"rel="trackback">' . esc_html( $trackback_text ) . '</a>';
 
 									// Write out.
-									echo sprintf(
+									printf(
 										/* translators: %s: The trackback link. */
 										esc_html__( 'You are welcome to leave a comment, or %s from your own site.', 'commentpress-core' ),
 										$trackback_link // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -107,7 +107,7 @@ get_header();
 									$trackback_link = '<a href="' . esc_url( get_trackback_url() ) . '"rel="trackback">' . esc_html( $trackback_text ) . '</a>';
 
 									// Write out.
-									echo sprintf(
+									printf(
 										/* translators: %s: The trackback link. */
 										esc_html__( 'Comments are currently closed, but you can %s from your own site.', 'commentpress-core' ),
 										$trackback_link // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
