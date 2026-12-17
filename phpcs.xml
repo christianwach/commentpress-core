@@ -9,6 +9,10 @@
 	<arg name="extensions" value="php" />
 	<file>.</file>
 
+	<!-- Check for PHP cross-version compatibility. -->
+	<config name="testVersion" value="8.2-" />
+	<rule ref="PHPCompatibilityWP" />
+
 	<rule ref="WordPress">
 
 		<!-- Allow slash-delimited hooks. -->
@@ -25,16 +29,28 @@
 		<exclude name="Squiz.PHP.CommentedOutCode.Found" />
 		<exclude name="Squiz.Commenting.BlockComment.HasEmptyLineBefore" />
 
+		<!-- Allow some stylistic choices. -->
+		<exclude name="PSR2.Methods.FunctionClosingBrace.SpacingBeforeClose" />
+		<exclude name="PSR2.Classes.ClassDeclaration.CloseBraceAfterBody" />
+		<exclude name="Universal.Files.SeparateFunctionsFromOO.Mixed" />
+		<exclude name="Universal.ControlStructures.DisallowLonelyIf.Found" />
+
+		<!-- Allow PHP 8.6 trim characters. -->
+		<exclude name="PHPCompatibility.ParameterValues.NewTrimCharactersDefault.NotSet" />
+
 	</rule>
 
+	<!-- WordPress text domain. -->
 	<rule ref="WordPress.WP.I18n">
 		<properties>
-			<property name="text_domain" type="array" value="commentpress-core" />
+			<property name="text_domain" type="array">
+				<element value="commentpress-core" />
+			</property>
 		</properties>
 	</rule>
 
-	<!-- Allow short array syntax. -->
-	<rule ref="Generic.Arrays.DisallowShortArraySyntax.Found">
+	<!-- Enforce short array syntax. -->
+	<rule ref="Universal.Arrays.DisallowShortArraySyntax.Found">
 		<severity>0</severity>
 	</rule>
 	<rule ref="Generic.Arrays.DisallowLongArraySyntax.Found" />
